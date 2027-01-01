@@ -15,3 +15,19 @@ An application is compute-intensive if the challenge is *parallelizing a very la
 ### Systems of Record and Derived Data
 - Systems of record: also known as a source of truth, holds authoritative or canonical version of data. When new data comes in- for example, as user input-- it is first written here. 
 - Derived data systems: Data in a derived system is the result of taking existing data from another system and transforming or processing it in some way. If you lose derived data, you can re-create it from the original source.
+
+## Distributed vs Single Node Systems
+A system that involves several machines communicating via a network is called a **distributed system**. Each of the processes participating in a distributed system is called **a node.** 
+You might want to use this type of system for various reasons
+1. **Inherent distribution**: If an application involves two or more interacting users, each using their own device, the communication between the devices will have to occur via a network.
+2. **Requests between cloud services**: If data is stored in one service but processed in another, that data must be transferred over the network from one service to the other. Cloud native systems and microservices are therefore distributed.
+3. **Fault tolerance/high availability**: If your app needs to continue working even if one machine (or several machines, or the network, or the entire datacenter) goes down, you can use multiple machines to give you redundancy. When one fails, another one can take over.
+4. **Scalability**: If your data volume or computing requirements grow bigger than a single machine can handle, you can potentially spread the load across multiple machines.
+5. **Latency**: If you have users around the world, you might want to have servers in various regions worldwide so that each user can be served from a server that is geographically close to them. That avoids the users having to wait for network packets to travel halfway around the world to answer their requests.
+6. **Elasticity**: If you app is busy at some times and idle at others, a cloud deployment can scale up or down to meet the demand so that you pay only for resources you are actively using. 
+7. **Specialized hardware**: Different parts of the system can take advantage of different types of hardware to match their workload. An object store may use machines with many disks but few CPUs, whereas a data analysis system may use machines with lots of CPU and memory.
+8. **Legal compliance**: Some countries have data residency laws that require data about people in their jurisdiction to be stored and processed geographically within that country. A country law might enforce companies to store financial data/invoices in their own country.
+9. **Sustainability**: If you have flexibility on where and when to run your jobs, you might be able to run them at a time and in a place where plenty of renewable electricity is available and avoid running them when the power grid is under strain. This can reduce carbon emissions.
+> These reasons apply to both services that you write yourself (application code) and services consisting of off-the-self software (such as databases)
+
+ 
