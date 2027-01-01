@@ -54,4 +54,5 @@ This way of building applications has traditionally been called a **service orie
 > Microservices are primarily a technical solution to a people problem: allowing different teams to make progress independently without having to coordinate with each other. This is valuable in a large company but in a small company with fewer teams, it is likely to be unnecessary overhead.
 
 ### Serverless, or function as a service
-It is another approach to deploying services, in which the management of the infra is outsourced to a cloud vendor.
+The cloud provider automatically allocates and frees hardware resources as needed, based on the incoming requests to your service, the server less approach is bringing metered billing to code execution, you pay only for the time that your app code is running.
+Many infra providers impose a time limit on function execution and limit runtime environments, and services might suffer from slow start times when a function is first invoked. Each server less function execution still runs on a server, but subsequent executions might run on a different one.
