@@ -30,4 +30,28 @@ You might want to use this type of system for various reasons
 9. **Sustainability**: If you have flexibility on where and when to run your jobs, you might be able to run them at a time and in a place where plenty of renewable electricity is available and avoid running them when the power grid is under strain. This can reduce carbon emissions.
 > These reasons apply to both services that you write yourself (application code) and services consisting of off-the-self software (such as databases)
 
- 
+ ### Problems with Distributed Systems
+ - Every request and API call that traverses the network needs to deal with the possibility of failure.
+ - Making a call to another service is still vastly slower than calling a function in the same process. Rather than transferring the data from storage to a separate machine that processes it, it can be faster to bring the computation to the machines that already has the data. More nodes are not always faster; in some cases, a simple single-threaded program can perform significantly better than a cluster over 100 CPU cores.
+ - Troubleshooting a distributed system is often difficult, if the system is slow to respond, how do you figure out where the problem lies? Collecting data about execution of a system and allowing data to be queried in ways that allow both high-level metrics and individual events to be analyzed. Tracing tools suc as OpenTelemetry, Zipkin, and Jaeger allows you to track client called which server for which operation and how long each call took.
+ - When each service has its own database, maintaining consistency of data across those services becomes the application's problem. Distributed transactions are a possible technique for ensuring consistency, but they are rarely used in a micservices context because they run counter to the goal of making services independent from each other, and many databases don't support them.
+ - For all these reasons, performing a task on a single machine is often much simpler and cheaper than setting up a distributed system. 
+
+### Microservices and Serverless
+The most common way of distributing a system across multiple machines is to divide them into clients and servers and let the clients make requests to the servers. Most commonly, HTTP is used for this communication.
+
+This way of building applications has traditionally been called a **service oriented architecture (SOA)**; more recently, the idea has been refined into a **microservices architecture**. *In a microservices architecture, a service has one well-defined purpose, each service exposes an API that can be called by clients via the network, and each service has one team that is responsible for its maintenance*. Cloud native systems make heavy use of decomposition into services, but on-premises systems can use a service-oriented approach too.
+
+**Advantages of microservices**
+- It can be updated independently
+- Reducing coordination effort among teams
+- Can be assigned the hardware resources it needs  
+- Hiding the implementation details behind an API means the service owners are free to change the implementation without affecting clients.
+- It is common for each service to have its own database and not to share databases between services. Sharing a database would effectively make the entire database structure a part of the service's API, and then that structure would be difficult to change. Also one service's queries to negatively impact the performance of other services.
+**Disadvantages of microservices**
+- Increase complexity, testing during development can be complicated, since you need to run all the other services it depends on.
+- Challanging to evolve. Clients that call an API expect it to have certain fields. Changing these types of fields can cause clients to fail.
+> Microservices are primarily a technical solution to a people problem: allowing different teams to make progress independently without having to coordinate with each other. This is valuable in a large company but in a small company with fewer teams, it is likely to be unnecessary overhead.
+
+### Serverless, or function as a service
+It is another approach to deploying services, in which the management of the infra is outsourced to a cloud vendor.
